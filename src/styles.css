@@ -1,0 +1,75 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Outfit:wght@400;500;600&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #100e0c;
+  --color-panel: #181410;
+  --color-surface: #241e19;
+  --color-fg: #f6efe6;
+  --color-muted: #b3a394;
+  --color-faint: #7c6e62;
+  --color-primary: #ff6b00;
+  --color-ink: #1c0e04;
+  --color-line: #3a312a;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --shadow-card: 0 0 0 1px rgba(246, 239, 230, 0.08);
+  --radius-card: 1.25rem;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-primary);
+    color: var(--color-ink);
+  }
+}
+
+@keyframes dpk-blink {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+.dpk-dot {
+  animation: dpk-blink 1.2s infinite;
+}
+
+.dpk-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.dpk-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dpk-dot {
+    animation: none;
+    opacity: 0.85;
+  }
+}
