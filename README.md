@@ -1,21 +1,50 @@
 # DPK Assistant
 
-Customer-support chat for **AIwithDPK**. It answers questions about the **AI Mastery** course (Rs 149, one-time) using only [knowledge-base.md](knowledge-base.md).
+Customer-support AI assistant grounded strictly in a structured Markdown knowledge base (`knowledge-base.md`), supporting **English**, **Hindi**, and **Hinglish** replies.
 
-If a question is not in that file, the assistant says it does not know and points visitors to contact@aiwithdpk.com. Replies follow the visitor's language: Hindi, Hinglish, or English.
+---
 
-## What it covers
+## Overview
 
-- Course price and what is inside (short video lessons on AI tools and Instagram growth)
-- How to buy: [aiwithdpk.com/checkout](https://aiwithdpk.com/checkout)
-- Telegram group invite after payment
-- Support email: contact@aiwithdpk.com
+DPK Assistant answers visitor questions using only the verified facts inside [`knowledge-base.md`](knowledge-base.md). If a question falls outside the knowledge base, the assistant honestly states it does not know and directs the visitor to `contact@aiwithdpk.com`.
 
-## Setup
+## Features
 
-1. Install dependencies: `npm install`
-2. Copy `.env.example` to your host's secret store. Set `XAI_API_KEY` or `GROK_API_KEY`. Do not hardcode the key.
-3. Start the app: `npm run dev`
-4. Edit `knowledge-base.md` when course facts change. The assistant will not answer beyond that file.
+- **Knowledge-base grounding:** Prevents off-script hallucinations by restricting answers to `knowledge-base.md`
+- **Multilingual replies:** Responds naturally in English, Hindi, or Hinglish based on the visitor's message
+- **Modern full-stack TypeScript UI:** Built with React 19, Vite, Tailwind CSS, and TanStack Router/Start
+- **Configurable LLM backend:** Calls `grok-4` via `https://api.x.ai/v1/chat/completions` (see `server.js` / `server/`)
 
-The chat model is `grok-4`, called from the server with `fetch` to `https://api.x.ai/v1/chat/completions`.
+## Technology Stack
+
+- **Frontend:** TypeScript, React 19, Vite, Tailwind CSS, Radix UI, TanStack Router
+- **Backend / Data:** Node.js, Better Auth, Kysely, PGlite / PostgreSQL
+- **AI Integration:** xAI Grok API (`XAI_API_KEY` / `GROK_API_KEY`)
+
+## How It Works
+
+1. The client sends a user query to the server endpoint.
+2. The server pairs the query with [`knowledge-base.md`](knowledge-base.md) context and calls the LLM API.
+3. Responses are returned in the user's language (English, Hindi, or Hinglish) with fallback escalation when a topic isn't covered.
+
+## Setup & Usage
+
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Copy `.env.example` and configure your environment secrets (`XAI_API_KEY` or `GROK_API_KEY`). Never commit API keys.
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+4. Update `knowledge-base.md` whenever knowledge base facts change.
+
+## Project Status
+
+- **Status:** Active development
+
+## Contributing & License
+
+- **Contributions:** Pull requests and issue reports are welcome.
+- **License:** No open-source license file is currently specified in the repository.
